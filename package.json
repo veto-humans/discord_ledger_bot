@@ -1,0 +1,18 @@
+{
+  "name": "discord-account-book",
+  "version": "1.0.0",
+  "description": "Discord 伺服器帳本機器人：記錄成員間的債權關係並常駐顯示總表",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "discord.js": "^14.27.0"
+  }
+}
