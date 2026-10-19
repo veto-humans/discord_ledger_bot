@@ -21,6 +21,19 @@ npm start
 
 5. 在伺服器執行 `/debt setup channel:#帳本`，機器人會在該頻道發送並釘選常駐總表。
 
+## 部署到 Render
+
+| 服務類型 | 設定 |
+|---|---|
+| Background Worker（建議） | Start Command 填 `npm start`，不需要開 port |
+| Web Service | 同上；Render 會自動設定 `PORT`，機器人會在該 port 提供 `/health`。Health Check Path 填 `/health` |
+
+- `/health` 在機器人已連上 Discord 且帳本已載入時回 200，否則回 503，Render 會在持續失敗時自動重啟。
+- **免費方案的 Web Service 在 15 分鐘沒有外部請求後會休眠**，休眠期間機器人離線、按鈕與指令都沒有反應。可以擇一處理：
+  - 在 Environment 設定 `KEEP_ALIVE=true`，機器人會每 10 分鐘透過 `RENDER_EXTERNAL_URL` 請求自己一次。
+  - 或用 UptimeRobot 之類的外部監控服務，每 5～10 分鐘請求一次服務網址。
+- 環境變數直接在 Render 的 Environment 頁面設定，不要把 `.env` 推上 GitHub；Token 出現在公開 repo 會被 Discord 自動作廢。
+
 ## 指令
 
 繁體中文介面的使用者會看到在地化名稱（例如 `/帳本 新增`）。
@@ -144,6 +157,7 @@ npm start
 ```
 src/
   index.js            進入點：登入、連接儲存頻道並載入資料、同步總表
+  health.js           託管平台用的 /health 端點與保持喚醒
   deploy-commands.js  註冊斜線指令
   commands.js         指令定義（含繁中在地化）
   handlers.js         斜線指令處理
